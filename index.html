@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazme Moderador — Candidatura Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c1: #ff6b35;
+    --c2: #f7c59f;
+    --c3: #efefd0;
+    --c4: #004e89;
+    --c5: #1a936f;
+    --dark: #0d0d0d;
+    --card-bg: #ffffff;
+    --text: #0d0d0d;
+    --muted: #555;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    width: 18px; height: 18px;
+    background: var(--c1);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  #cursor.big { width: 40px; height: 40px; }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,107,53,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,53,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+
+  .floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .s1 { width: 400px; height: 400px; background: var(--c1); top: -100px; left: -100px; animation-delay: 0s; }
+  .s2 { width: 300px; height: 300px; background: var(--c4); bottom: -80px; right: -80px; animation-delay: 3s; }
+  .s3 { width: 200px; height: 200px; background: var(--c5); top: 50%; left: 50%; animation-delay: 1.5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.4);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 12px;
+    color: var(--c1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dot-blink {
+    width: 7px; height: 7px;
+    background: var(--c1);
+    border-radius: 50%;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 140px);
+    color: #fff;
+    line-height: 0.9;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title span {
+    -webkit-text-stroke: 2px var(--c1);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--c1);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: none;
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 rgba(255,107,53,0);
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(255,107,53,0.5);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(255,107,53,0.8), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* Stats bar */
+  #stats {
+    background: var(--c1);
+    padding: 1rem 2rem;
+    overflow: hidden;
+  }
+
+  .stats-track {
+    display: flex;
+    gap: 4rem;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .stat-sep { color: rgba(255,255,255,0.4); }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Reasons section */
+  #reasons {
+    background: #f5f0e8;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--c1);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 3rem;
+    max-width: 700px;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .reason-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+    border: 2px solid transparent;
+  }
+
+  .reason-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 8px 16px 40px rgba(0,0,0,0.12);
+    border-color: var(--c1);
+  }
+
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: var(--card-accent, #ff6b35);
+    border-radius: 0 20px 0 80px;
+    opacity: 0.1;
+    transition: opacity 0.3s;
+  }
+
+  .reason-card:hover::before { opacity: 0.2; }
+
+  .reason-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--card-accent, #ff6b35);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .reason-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .reason-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .reason-emoji {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 28px;
+  }
+
+  /* Verdict section */
+  #verdict {
+    background: var(--dark);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #verdict .bg-grid {
+    opacity: 0.5;
+  }
+
+  .verdict-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 80px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .verdict-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-yes {
+    background: var(--c5);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 18px 48px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(26,147,111,0.5);
+  }
+
+  .btn-no {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 18px 48px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: none;
+    transition: transform 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .btn-no:hover {
+    border-color: #e74c3c;
+    color: #e74c3c;
+    transform: scale(1.05);
+  }
+
+  /* Result screens */
+  #result-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  #result-screen.active { display: flex; }
+
+  #result-screen.yes-bg {
+    background: radial-gradient(ellipse at center, #1a936f 0%, #0a4a37 100%);
+  }
+
+  #result-screen.no-bg {
+    background: radial-gradient(ellipse at center, #2c1810 0%, #0d0d0d 100%);
+  }
+
+  .result-emoji {
+    font-size: 100px;
+    margin-bottom: 1.5rem;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .result-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 100px);
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .result-text {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .result-back {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-family: 'Outfit', sans-serif;
+    cursor: none;
+    transition: background 0.2s;
+  }
+
+  .result-back:hover { background: rgba(255,255,255,0.25); }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1001;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--c1), var(--c5));
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Vote counter */
+  .vote-counter {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vote-box {
+    text-align: center;
+  }
+
+  .vote-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .vote-lbl {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .vote-yes .vote-num { color: var(--c5); }
+  .vote-no .vote-num { color: #e74c3c; }
+
+  /* Particle container */
+  .particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--c1);
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+
+  /* Animated counter */
+  @keyframes countUp {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+
+  /* Shake animation for no button */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px) rotate(-2deg); }
+    40% { transform: translateX(8px) rotate(2deg); }
+    60% { transform: translateX(-6px) rotate(-1deg); }
+    80% { transform: translateX(6px) rotate(1deg); }
+  }
+
+  .shake { animation: shake 0.5s ease; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .reasons-grid { grid-template-columns: 1fr; }
+    .btn-group { flex-direction: column; align-items: center; }
+    .btn-yes, .btn-no { width: 100%; max-width: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="bg-grid"></div>
+  <div class="floating-shape s1"></div>
+  <div class="floating-shape s2"></div>
+  <div class="floating-shape s3"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-tag">
+    <div class="dot-blink"></div>
+    candidatura oficial · día 3
+  </div>
+
+  <h1 class="hero-title fade-in">
+    HAZME<br><span>MODERADOR</span>
+  </h1>
+
+  <p class="hero-sub fade-in stagger-2">
+    Un análisis objetivo, imparcial y absolutamente sin sesgo de por qué soy la mejor decisión que este servidor puede tomar.
+  </p>
+
+  <a href="#reasons" class="hero-cta fade-in stagger-3">
+    Ver las razones →
+  </a>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- Stats ticker -->
+<div id="stats">
+  <div class="stats-track" id="ticker">
+    <div class="stat-item">🛡️ 10 razones sólidas <span class="stat-sep">·</span></div>
+    <div class="stat-item">⚖️ 1 caso ganado como abogado <span class="stat-sep">·</span></div>
+    <div class="stat-item">💻 Sé programar Discord <span class="stat-sep">·</span></div>
+    <div class="stat-item">🇷🇴 Representación internacional <span class="stat-sep">·</span></div>
+    <div class="stat-item">🔥 Perseverancia nivel máximo <span class="stat-sep">·</span></div>
+    <div class="stat-item">🎯 Cero casos de corrupción <span class="stat-sep">·</span></div>
+    <div class="stat-item">🛡️ 10 razones sólidas <span class="stat-sep">·</span></div>
+    <div class="stat-item">⚖️ 1 caso ganado como abogado <span class="stat-sep">·</span></div>
+    <div class="stat-item">💻 Sé programar Discord <span class="stat-sep">·</span></div>
+    <div class="stat-item">🇷🇴 Representación internacional <span class="stat-sep">·</span></div>
+    <div class="stat-item">🔥 Perseverancia nivel máximo <span class="stat-sep">·</span></div>
+    <div class="stat-item">🎯 Cero casos de corrupción <span class="stat-sep">·</span></div>
+  </div>
+</div>
+
+<!-- Reasons -->
+<section id="reasons">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">por qué yo</div>
+    <h2 class="section-title">10 razones que no puedes ignorar</h2>
+
+    <div class="reasons-grid">
+
+      <div class="reason-card" style="--card-accent: #ff6b35;">
+        <div class="reason-emoji">💻</div>
+        <div class="reason-num">01</div>
+        <div class="reason-title">Sé programar servidores de Discord</div>
+        <div class="reason-desc">Bots, sistemas de roles, automatizaciones, canales, permisos. No sería un mod que solo borra mensajes, sería alguien que mejora activamente el servidor mientras los demás duermen.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #1a936f;">
+        <div class="reason-emoji">⚖️</div>
+        <div class="reason-num">02</div>
+        <div class="reason-title">Ya gané un caso como abogado</div>
+        <div class="reason-desc">Defendí a una miembro con éxito ante una acusación injusta. El juez me dio la razón. Eso demuestra criterio, imparcialidad y capacidad para tomar decisiones correctas bajo presión.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #004e89;">
+        <div class="reason-emoji">👁️</div>
+        <div class="reason-num">03</div>
+        <div class="reason-title">Perspectiva fresca sin favoritismos</div>
+        <div class="reason-desc">Soy relativamente nuevo, lo que significa que no tengo alianzas previas, no le debo favores a nadie y puedo moderar con absoluta imparcialidad. Eso es un activo, no un defecto.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #e74c3c;">
+        <div class="reason-emoji">🇷🇴</div>
+        <div class="reason-num">04</div>
+        <div class="reason-title">Inclusión y diversidad real</div>
+        <div class="reason-desc">Soy rumano. Un staff diverso envía un mensaje claro de que todo el mundo tiene cabida aquí. Además puedo servir de puente con miembros de distintas nacionalidades, ampliando la comunidad.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #f7c59f; --card-accent-dark: #b8640a;">
+        <div class="reason-emoji">🧊</div>
+        <div class="reason-num">05</div>
+        <div class="reason-title">Cabeza fría bajo presión</div>
+        <div class="reason-desc">Sobreviví debates políticos de alto nivel, acusaciones de fascismo, conspiraciones sobre Epstein y discusiones sobre la Segunda República española. Si con eso mantengo la calma, con cualquier conflicto del server también.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #8e44ad;">
+        <div class="reason-emoji">🔥</div>
+        <div class="reason-num">06</div>
+        <div class="reason-title">Perseverancia que no tiene rival</div>
+        <div class="reason-desc">Llevan días sin hacerme caso y aquí sigo. Un mod que no se rinde ante la adversidad es exactamente lo que necesitas para los miembros problemáticos. La constancia es mi superpoder.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #1abc9c;">
+        <div class="reason-emoji">📋</div>
+        <div class="reason-num">07</div>
+        <div class="reason-title">Conozco las normas</div>
+        <div class="reason-desc">He leído, analizado y aplicado las reglas del servidor en múltiples situaciones. No moderaría a ciegas, moderaría con criterio y con respaldo reglamentario. Hay diferencia.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #e67e22;">
+        <div class="reason-emoji">🤝</div>
+        <div class="reason-num">08</div>
+        <div class="reason-title">Activo y comprometido</div>
+        <div class="reason-desc">Participo en debates, defiendo casos, propongo canales y ahora he construido una web entera para pedir el rol. Si hago todo esto sin el rol, imagina lo que haría con él.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #2980b9;">
+        <div class="reason-emoji">🎭</div>
+        <div class="reason-num">09</div>
+        <div class="reason-title">Sentido del humor calibrado</div>
+        <div class="reason-desc">Sé cuándo la situación requiere seriedad y cuándo se puede usar el humor para desescalar conflictos. Un moderador sin sentido del humor es un arma sin seguro. Yo soy el equilibrio perfecto.</div>
+      </div>
+
+      <div class="reason-card" style="--card-accent: #27ae60;">
+        <div class="reason-emoji">🏆</div>
+        <div class="reason-num">10</div>
+        <div class="reason-title">Cero casos de corrupción</div>
+        <div class="reason-desc">A diferencia del PP y el PSOE, mi historial de moderación está completamente limpio. Nunca he abusado de un rol, nunca he favoritizado a nadie y nunca lo haré. Historial impecable garantizado.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Verdict -->
+<section id="verdict">
+  <div class="bg-grid"></div>
+
+  <h2 class="verdict-title">¿Y bien?<br>¿Qué decides?</h2>
+  <p class="verdict-sub">El destino del servidor está en tus manos. Elige sabiamente.</p>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Nivel de convencimiento</span>
+      <span id="pct-label">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="vote-counter">
+    <div class="vote-box vote-yes">
+      <div class="vote-num" id="yes-count">0</div>
+      <div class="vote-lbl">votos sí</div>
+    </div>
+    <div class="vote-box" style="color:rgba(255,255,255,0.2); font-family:'Bebas Neue',sans-serif; font-size:48px;">vs</div>
+    <div class="vote-box vote-no">
+      <div class="vote-num" id="no-count">0</div>
+      <div class="vote-lbl">votos no</div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn-yes" onclick="vote('yes')">✓ Sí, merece el rol</button>
+    <button class="btn-no" id="btn-no" onclick="vote('no')">✗ No</button>
+  </div>
+</section>
+
+<!-- Result screen -->
+<div id="result-screen">
+  <div class="result-emoji" id="result-emoji"></div>
+  <div class="result-title" id="result-title"></div>
+  <p class="result-text" id="result-text"></p>
+  <button class="result-back" onclick="closeResult()">← Volver y reconsiderar</button>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .reason-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Particles
+  const particleContainer = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (4 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 5) + 'px';
+    const colors = ['#ff6b35','#1a936f','#004e89','#f7c59f'];
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    particleContainer.appendChild(p);
+  }
+
+  // Progress bar animation on scroll
+  const progressFill = document.getElementById('progress-fill');
+  const pctLabel = document.getElementById('pct-label');
+  let progressStarted = false;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !progressStarted) {
+        progressStarted = true;
+        let pct = 0;
+        const interval = setInterval(() => {
+          pct += 1;
+          progressFill.style.width = pct + '%';
+          pctLabel.textContent = pct + '%';
+          if (pct >= 97) clearInterval(interval);
+        }, 15);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(document.getElementById('verdict'));
+
+  // Vote counters
+  let yesVotes = 0, noVotes = 0;
+  const yesCount = document.getElementById('yes-count');
+  const noCount = document.getElementById('no-count');
+  const btnNo = document.getElementById('btn-no');
+
+  function animateCount(el, target) {
+    const start = parseInt(el.textContent);
+    const diff = target - start;
+    let current = start;
+    const step = () => {
+      current += 1;
+      el.textContent = current;
+      if (current < target) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function vote(type) {
+    if (type === 'yes') {
+      yesVotes++;
+      animateCount(yesCount, yesVotes);
+      setTimeout(() => showResult('yes'), 400);
+    } else {
+      noVotes++;
+      animateCount(noCount, noVotes);
+      btnNo.classList.add('shake');
+      setTimeout(() => {
+        btnNo.classList.remove('shake');
+        showResult('no');
+      }, 500);
+    }
+  }
+
+  // Results
+  const resultScreen = document.getElementById('result-screen');
+  const resultEmoji = document.getElementById('result-emoji');
+  const resultTitle = document.getElementById('result-title');
+  const resultText = document.getElementById('result-text');
+
+  const yesMessages = [
+    { emoji: '🎉', title: '¡Decisión correcta!', text: 'Tu criterio es impecable. El servidor acaba de mejorar un 300%. La historia te recordará como alguien que tomó la decisión correcta cuando importaba. Gracias, de corazón.' },
+    { emoji: '🏆', title: '¡Eres un genio!', text: 'No cualquiera reconoce el talento cuando lo tiene delante. Tú sí. El rol de moderador ya está más que justificado. El servidor te lo agradecerá.' },
+    { emoji: '🛡️', title: '¡El servidor está a salvo!', text: 'Con esta decisión has garantizado el futuro de esta comunidad. Que empiece la era de la moderación justa, imparcial y con acento rumano.' }
+  ];
+
+  const noMessages = [
+    { emoji: '😔', title: 'Error histórico', text: 'Has cometido uno de los mayores errores de la historia moderna. Pero no te preocupes, seguiré aquí mañana, pasado y el que viene. Esto no ha terminado.' },
+    { emoji: '😭', title: 'Decisión equivocada', text: 'El servidor ha perdido su oportunidad. Los libros de historia recordarán este momento como el día en que todo pudo cambiar... y no cambió. Que te quede en la conciencia.' },
+    { emoji: '🤦', title: 'Insólito.', text: 'He presentado 10 razones sólidas, un historial limpio y hasta una web entera. Y aun así. Voy a necesitar un momento. Vuelve cuando recapacites.' }
+  ];
+
+  function showResult(type) {
+    const msgs = type === 'yes' ? yesMessages : noMessages;
+    const msg = msgs[Math.floor(Math.random() * msgs.length)];
+    resultEmoji.textContent = msg.emoji;
+    resultTitle.textContent = msg.title;
+    resultText.textContent = msg.text;
+    resultScreen.className = 'active ' + (type === 'yes' ? 'yes-bg' : 'no-bg');
+    if (type === 'yes') launchConfetti();
+  }
+
+  function closeResult() {
+    resultScreen.className = '';
+    stopConfetti();
+  }
+
+  // Confetti
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let confettiPieces = [];
+  let confettiActive = false;
+  let animFrame;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function launchConfetti() {
+    confettiActive = true;
+    confettiPieces = [];
+    const colors = ['#ff6b35','#1a936f','#004e89','#f7c59f','#efefd0','#e74c3c','#f39c12','#9b59b6'];
+    for (let i = 0; i < 150; i++) {
+      confettiPieces.push({
+        x: Math.random() * canvas.width,
+        y: -10,
+        w: 8 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2 + Math.random() * 4,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 6,
+        opacity: 1
+      });
+    }
+    animateConfetti();
+  }
+
+  function animateConfetti() {
+    if (!confettiActive) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiPieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      if (p.y > canvas.height * 0.7) p.opacity -= 0.02;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    confettiPieces = confettiPieces.filter(p => p.opacity > 0);
+    if (confettiPieces.length > 0) {
+      animFrame = requestAnimationFrame(animateConfetti);
+    }
+  }
+
+  function stopConfetti() {
+    confettiActive = false;
+    cancelAnimationFrame(animFrame);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Smooth scroll
+  document.querySelector('.hero-cta').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('reasons').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
